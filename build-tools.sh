@@ -234,6 +234,38 @@ EOL
   rm -rf build
 fi
 
+### dovi_tool and hdr10plus_tool
+# not built: the static musl builds of quietvoid's releases (no glibc dependency, one binary for 24.04 and 26.04), pinned by release and SHA-256
+fetch_quietvoid_tool() {
+  local name="$1" version="$2" sha256="$3"
+  local repo="https://github.com/quietvoid/$name"
+  local archive="$name-$version-x86_64-unknown-linux-musl.tar.gz"
+  echo "downloading $name $version,..."
+  cd "$base_dir"
+  rm -rf build
+  mkdir build
+  cd build
+  curl -sfL -o "$archive" "$repo/releases/download/$version/$archive"
+  echo "$sha256  $archive" | sha256sum -c - || exit 1
+  tar -xzf "$archive"
+  chmod a+x "$name"
+  mv -f "$name" "$base_dir"
+  cd "$base_dir"
+  cat <<EOL >"$name-sources.txt"
+$repo/releases/tag/$version
+$sha256  $archive
+EOL
+  rm -rf build
+}
+if echo "$args" | grep -q -i -w -E 'all|dovi_tool'
+then
+  fetch_quietvoid_tool dovi_tool 2.3.4 1844258e13c26607b32224bf1fa82b595d3b35949f5467405fda560daad32b3f
+fi
+if echo "$args" | grep -q -i -w -E 'all|hdr10plus_tool'
+then
+  fetch_quietvoid_tool hdr10plus_tool 1.7.2 06385f37a639d61ba21d4be3150c863846933bc3b58110e094d8fc8f1c2249f2
+fi
+
 ### telxcc
 if echo "$args" | grep -q -i -w -E 'all|telxcc'
 then

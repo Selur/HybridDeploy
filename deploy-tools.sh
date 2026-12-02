@@ -738,6 +738,15 @@ mv -v "$APPDIR"/usr/lib/libwayland-*.so* "$APPDIR/usr/lib/wayland-fallback/" 2>/
 # nvencc links libcuda.so.1: a copy linuxdeploy takes from the build host (under WSL a stub) would hide the driver's library
 rm -fv "$APPDIR"/usr/lib/libcuda.so*
 
+# Statically linked tools (dovi_tool, hdr10plus_tool) segfault once linuxdeploy has written a RUNPATH into them: after its last run
+# the untouched files from tools/ go back.
+for tool in "$TOOLS_DIR"/*; do
+  [ -f "$tool" ] && [ -f "$APPDIR/usr/bin/$(basename "$tool")" ] || continue
+  if file "$tool" | grep -q -E "static-pie linked|statically linked"; then
+    cp -fv "$tool" "$APPDIR/usr/bin/$(basename "$tool")"
+  fi
+done
+
 ARCH=x86_64 ./appimagetool-x86_64.AppImage "$APPDIR" "$OUT_APPIMAGE"
 
 cd "$SCRIPT_DIR"
