@@ -1054,8 +1054,10 @@ then
   export PATH="$top:$PATH"
   export PKG_CONFIG_PATH="$top/libs/lib/pkgconfig"
 
-  git clone --depth 1 https://code.videolan.org/videolan/x264.git
-  git clone --depth 1 https://github.com/l-smash/l-smash
+  # full history: x264's version.sh counts the commits for the build number (0.165.3223)
+  git clone https://code.videolan.org/videolan/x264.git
+  # the default branch of l-smash is gh-pages (web page), the sources are on master
+  git clone --depth 1 -b master https://github.com/l-smash/l-smash
   git clone --depth 1 https://github.com/FFMS/ffms2
   clone_ffmpeg FFmpeg
 
