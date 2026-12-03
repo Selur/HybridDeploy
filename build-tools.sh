@@ -1056,8 +1056,12 @@ then
 
   # full history: x264's version.sh counts the commits for the build number (0.165.3223)
   git clone https://code.videolan.org/videolan/x264.git
-  # the default branch of l-smash is gh-pages (web page), the sources are on master
-  git clone --depth 1 -b master https://github.com/l-smash/l-smash
+  # l-smash upstream was emptied (master and dev hold one commit 'empty', HEAD is gh-pages): fetch the last source commit by
+  # its SHA; should GitHub stop serving it, the fork vimeo/l-smash still has the sources
+  LSMASH_COMMIT=18a9ed25c7ff79a7f4f4bf850c345c72179b8998
+  mkdir l-smash
+  (cd l-smash && git init -q && git remote add origin https://github.com/l-smash/l-smash \
+    && git fetch -q --depth 1 origin "$LSMASH_COMMIT" && git checkout -q FETCH_HEAD)
   git clone --depth 1 https://github.com/FFMS/ffms2
   clone_ffmpeg FFmpeg
 
