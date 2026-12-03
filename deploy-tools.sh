@@ -464,8 +464,9 @@ DESKTOPEOF
   cp "$HERE/hybrid.png" "$ICON_DIR/hybrid.png" 2>/dev/null || true
 fi
 
-# Platform: Wayland when available, else XCB; a platform the caller chose stays (QT_QPA_PLATFORM=offscreen without a display)
-if [ -n "${QT_QPA_PLATFORM:-}" ]; then
+# Platform: Wayland when available, else XCB; a platform the caller chose stays (QT_QPA_PLATFORM=offscreen without a display),
+# under --headless Hybrid picks offscreen itself
+if [ -n "${QT_QPA_PLATFORM:-}" ] || [[ " $* " == *" --headless "* ]]; then
   :
 elif [ -n "${WAYLAND_DISPLAY:-}" ] && \
    { [ -f "$HERE/usr/lib/qt6/plugins/platforms/libqwayland.so" ] || [ -f "$HERE/usr/lib/qt6/plugins/platforms/libqwayland-generic.so" ]; }; then
@@ -547,8 +548,9 @@ DESKTOPEOF
   cp "$HERE/hybrid.png" "$ICON_DIR/hybrid.png" 2>/dev/null || true
 fi
 
-# Platform: Wayland when available, else XCB; a platform the caller chose stays (QT_QPA_PLATFORM=offscreen without a display)
-if [ -n "${QT_QPA_PLATFORM:-}" ]; then
+# Platform: Wayland when available, else XCB; a platform the caller chose stays (QT_QPA_PLATFORM=offscreen without a display),
+# under --headless Hybrid picks offscreen itself
+if [ -n "${QT_QPA_PLATFORM:-}" ] || [[ " $* " == *" --headless "* ]]; then
   :
 elif [ -n "${WAYLAND_DISPLAY:-}" ] && \
    { [ -f "$HERE/usr/lib/qt6/plugins/platforms/libqwayland.so" ] || [ -f "$HERE/usr/lib/qt6/plugins/platforms/libqwayland-generic.so" ]; }; then
