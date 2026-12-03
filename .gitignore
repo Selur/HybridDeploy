@@ -1,5 +1,7 @@
 # build output of build-tools.sh and deploy-tools.sh
-tools/
+tools/*
+# local wheels (CI builds not on PyPI) are part of the repository
+!tools/wheels/
 hybrid/
 *.AppImage
 *.7z
