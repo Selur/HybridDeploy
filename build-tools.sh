@@ -217,7 +217,12 @@ then
   fg_repo=Selur/FlacGPU
   curl -sfL -o release.json "https://api.github.com/repos/$fg_repo/releases/latest"
   fg_tag=$(jq -r .tag_name release.json)
-  fg_zip="flacgpu-${fg_tag}-$(uname -m)-unknown-linux-gnu.zip"
+  case "$(uname -m)" in
+    x86_64) fg_arch=x64 ;;
+    aarch64) fg_arch=arm64 ;;
+    *) fg_arch=$(uname -m) ;;
+  esac
+  fg_zip="flacgpu-${fg_tag}-linux-${fg_arch}.zip"
   fg_sha=$(jq -r --arg n "$fg_zip" '.assets[] | select(.name == $n) | .digest' release.json | sed 's/^sha256://')
   if [ -z "$fg_tag" ] || [ -z "$fg_sha" ] || [ "$fg_sha" = "null" ]; then
     echo "FlacGPU: no $fg_zip in the latest release"
