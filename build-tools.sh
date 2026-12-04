@@ -508,8 +508,8 @@ then
   ./autogen.sh
   ./configure --disable-shared --disable-rpath
   make $MAKEFLAGS
-  strip src/flac/flac
-  cp -f src/flac/flac "$base_dir"
+  strip src/flac/flac src/metaflac/metaflac
+  cp -f src/flac/flac src/metaflac/metaflac "$base_dir"
   cd "$base_dir"
   rm -rf build
 fi
