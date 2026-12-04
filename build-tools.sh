@@ -205,6 +205,38 @@ EOL
   rm -rf build
 fi
 
+### FlacGPU
+if echo "$args" | grep -q -i -w -E 'all|flacgpu'
+then
+  echo "downloading FlacGPU,..."
+  cd "$base_dir"
+  rm -rf build
+  mkdir build
+  cd build
+  # Selur/FlacGPU: CLI from the newest release (built on Ubuntu 22.04, needs GLIBC_2.34); OpenCL is loaded at run time
+  fg_repo=Selur/FlacGPU
+  curl -sfL -o release.json "https://api.github.com/repos/$fg_repo/releases/latest"
+  fg_tag=$(jq -r .tag_name release.json)
+  fg_zip="flacgpu-${fg_tag}-$(uname -m)-unknown-linux-gnu.zip"
+  fg_sha=$(jq -r --arg n "$fg_zip" '.assets[] | select(.name == $n) | .digest' release.json | sed 's/^sha256://')
+  if [ -z "$fg_tag" ] || [ -z "$fg_sha" ] || [ "$fg_sha" = "null" ]; then
+    echo "FlacGPU: no $fg_zip in the latest release"
+    exit 1
+  fi
+  curl -sfL -o "$fg_zip" "https://github.com/$fg_repo/releases/download/$fg_tag/$fg_zip"
+  echo "$fg_sha  $fg_zip" | sha256sum -c
+  unzip -o -q "$fg_zip" flacgpu
+  chmod a+x flacgpu
+  mv -f flacgpu "$base_dir"
+  cd "$base_dir"
+
+  cat <<EOL >flacgpu-sources.txt
+https://github.com/$fg_repo/releases/tag/$fg_tag
+$fg_sha  $fg_zip
+EOL
+  rm -rf build
+fi
+
 ### nvencc
 if echo "$args" | grep -q -i -w -E 'all|nvencc|nvenc'
 then
