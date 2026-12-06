@@ -232,6 +232,8 @@ install_latest_release_wheel AutoLevels Selur/AutoLevels
 install_latest_release_wheel Deflicker Selur/Deflicker
 # DeFreq (Selur/DeFreqPlus, port of DeFreq 0.7, namespace defreq, libDeFreq.so, FFTW built in): VsDeFreq (Hybrid docs 108)
 install_latest_release_wheel DeFreq Selur/DeFreqPlus
+# amDCT (Selur/amDCT 2.0, AviSynth+/VapourSynth port of amDCT 1.4.2, namespace amdct, libamDCT.so): VsAmDCT (Hybrid docs 120)
+install_latest_release_wheel amDCT Selur/amDCT
 # BlockDetect (Selur/BlockDetect, port of AviSynthPlus-BlockDetect, namespace blockdetect, libBlockDetect.so): Diagnosis block check (Hybrid docs 115)
 install_latest_release_wheel BlockDetect Selur/BlockDetect
 # Dust (Selur/Dust, port of DustPort 1.0.0, namespace dust, libDust.so): DustDenoise.py / VsDustDenoise (Hybrid docs 92)
