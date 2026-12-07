@@ -547,7 +547,7 @@ then
   rm -rf build
   git clone https://codeberg.org/sox_ng/sox_ng.git build
   cd build
-  git checkout $(git tag --list 'sox_ng-*' | grep -viE 'rc|alpha|beta' | sort -V | tail -1)
+  git checkout sox_ng-14.9.0+git20261201  # same tag on Windows, Linux and macOS
   autoreconf -if
   ./configure --disable-shared
   make $MAKEFLAGS
