@@ -284,6 +284,31 @@ mkdir -p "$APPDIR/usr/bin/translations"
 cp "$HYBRID_SRC"/translations/hybrid_*.ts "$APPDIR/usr/bin/translations/"
 echo "  🌐 $(ls "$APPDIR"/usr/bin/translations/hybrid_*.ts | wc -l) translations from $HYBRID_SRC"
 
+# arnndn speech denoiser models (Hybrid: Audio > Filtering > Denoise, docs 122 §4.1) go next to the binary.
+# Pinned commit of richardpl/arnndn-models, every file checked by SHA-256; the download cache survives the AppDir rebuild.
+ARNNDN_COMMIT=0fda24c46d78f0207d820bb970fbe85c1971b39c
+ARNNDN_CACHE="$SCRIPT_DIR/arnndn-models"
+mkdir -p "$ARNNDN_CACHE" "$APPDIR/usr/bin/arnndn"
+while read -r sum name; do
+  if ! echo "$sum  $ARNNDN_CACHE/$name" | sha256sum -c --status >/dev/null 2>&1; then
+    curl -fsSL -o "$ARNNDN_CACHE/$name" "https://raw.githubusercontent.com/richardpl/arnndn-models/$ARNNDN_COMMIT/$name"
+  fi
+  if ! echo "$sum  $ARNNDN_CACHE/$name" | sha256sum -c --status; then
+    echo "  ❌ arnndn model $name: checksum mismatch"
+    exit 1
+  fi
+  cp "$ARNNDN_CACHE/$name" "$APPDIR/usr/bin/arnndn/"
+done <<'ARNNDN_SUMS'
+ae3f7411e1e6a884f839a4a145c394408398f09854dbc1216ee02faafc98a17b bd.rnnn
+f1357c4e5be9dee8467bead486dfced2d75b640c26ad0b594fa7f102322371d9 cb.rnnn
+1957528b752799fddf06270bc5469af7cf54c3badc358544ae2abed730943ff9 lq.rnnn
+4e84a448a4baf937992aaf4d10c8258007ec5d24219b6647dfd5fb4b563ad231 mp.rnnn
+70bb6685eb0c2a1d18e2918dca3fbfbd39317010b1802eb1b6ea73a92f3fdec0 sh.rnnn
+6b8943dc4a9b6b24425873992a44f29c0577503276456af46a8854774faeb294 std.rnnn
+ARNNDN_SUMS
+cp "$SCRIPT_DIR/arnndn-README.txt" "$APPDIR/usr/bin/arnndn/README.txt"
+echo "  🎙️ $(ls "$APPDIR"/usr/bin/arnndn/*.rnnn | wc -l) arnndn models"
+
 # Stable, Python-version-independent paths for Hybrid's C++ side (Stufe E); "site-packages" name is required, see SystemHelper::resolveVapoursynthSitePackagesPath().
 ln -sf "python/lib/python3.14/site-packages" "$VS_DIR/site-packages"
 ln -sf "site-packages/vapoursynth/vspipe" "$VS_DIR/vspipe"
