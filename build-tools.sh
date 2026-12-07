@@ -1298,6 +1298,8 @@ if echo "$args" | grep -q -i -w -E 'all|ffmpeg'; then
   git clone --depth 1 https://github.com/xiph/opus
   git clone --depth 1 https://github.com/xiph/libopusenc
   git clone --depth 1 https://github.com/xiph/opusfile
+  # soxr: high quality resampler (aresample=resampler=soxr); Hybrid moves resampling from sox to ffmpeg when ffmpeg has it
+  git clone --depth 1 https://git.code.sf.net/p/soxr/code soxr
   svn checkout https://svn.code.sf.net/p/lame/svn/trunk/lame
   git clone --depth 1 https://github.com/Multicorewareinc/x265.git x265
   x265_cstdint_fix x265
@@ -1352,6 +1354,9 @@ if echo "$args" | grep -q -i -w -E 'all|ffmpeg'; then
 
   # zimg (Autotools, static) - zscale for Hybrid's useFFToneMap (needs zscale and tonemap)
   build_ffdep zimg autotools "--disable-shared"
+
+  # soxr (CMake, static, no OpenMP so the static ffmpeg needs no libgomp); its CMakeLists asks for CMake 3.1, CMake 4 needs the policy floor
+  build_ffdep soxr cmake "-DBUILD_SHARED_LIBS=OFF -DWITH_OPENMP=OFF -DBUILD_TESTS=OFF -DWITH_LSR_BINDINGS=OFF -DCMAKE_POSITION_INDEPENDENT_CODE=ON -DCMAKE_INSTALL_LIBDIR=lib -DCMAKE_POLICY_VERSION_MINIMUM=3.5"
 
   # --- Opus (Autotools) ---
   cd opus
@@ -1516,6 +1521,7 @@ EOF
     --enable-libopencore-amrnb \
     --enable-libopencore-amrwb \
     --enable-libopus \
+    --enable-libsoxr \
     --enable-libtheora \
     --enable-libvidstab \
     --enable-libvo-amrwbenc \
@@ -1611,6 +1617,9 @@ $(cd build/libopusenc && git rev-parse HEAD)
 
 https://github.com/xiph/opusfile
 $(cd build/opusfile && git rev-parse HEAD)
+
+https://git.code.sf.net/p/soxr/code
+$(cd build/soxr && git rev-parse HEAD)
 
 https://svn.code.sf.net/p/lame/svn/trunk/lame
 revision $(cd build/lame && svn info | grep '^Revision:' | cut -d' ' -f2)
