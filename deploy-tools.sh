@@ -236,6 +236,8 @@ install_latest_release_wheel DeFreq Selur/DeFreqPlus
 install_latest_release_wheel amDCT Selur/amDCT
 # BlockDetect (Selur/BlockDetect, port of AviSynthPlus-BlockDetect, namespace blockdetect, libBlockDetect.so): Diagnosis block check (Hybrid docs 115)
 install_latest_release_wheel BlockDetect Selur/BlockDetect
+# ScratchDetect (Selur/ScratchDetect, line scratch detection after Newson et al. 2014, namespace scratchdetect, libScratchDetect.so): mask type Scratches (Hybrid docs 123)
+install_latest_release_wheel ScratchDetect Selur/ScratchDetect
 # Dust (Selur/Dust, port of DustPort 1.0.0, namespace dust, libDust.so): DustDenoise.py / VsDustDenoise (Hybrid docs 92)
 install_latest_release_wheel Dust Selur/Dust
 # Deen (Selur/Deen, port of Deen 1.0 beta 1, namespace deen, libDeen.so): fupp.py (HybridFuPP)
