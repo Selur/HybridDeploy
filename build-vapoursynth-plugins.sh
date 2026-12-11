@@ -80,11 +80,6 @@ build_meson AddGrain \
   https://github.com/HomeOfVapourSynthEvolution/VapourSynth-AddGrain.git \
   libaddgrain.so
 
-# API 4 port, same namespace and functions as the original
-build_meson Retinex \
-  https://github.com/Selur/VapourSynth-Retinex-api4.git \
-  libretinex.so
-
 # TCanny: the SIMD files bind 117 'auto& v{ VecX().load(...) }' to a temporary that dies with the statement; GCC then reads
 # garbage (black frames with every opt but 1, MSVC keeps the value). 'auto' copies the vector and matches the Windows DLL.
 echo "=== Building TCanny (meson) ==="

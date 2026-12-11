@@ -242,6 +242,8 @@ install_latest_release_wheel ScratchDetect Selur/ScratchDetect
 install_latest_release_wheel Dust Selur/Dust
 # Deen (Selur/Deen, port of Deen 1.0 beta 1, namespace deen, libDeen.so): fupp.py (HybridFuPP)
 install_latest_release_wheel Deen Selur/Deen
+# Retinex (Selur/VapourSynth-Retinex-api4, API 4 port with SSE2/AVX2 kernels, namespace retinex, libretinex.so): MSRCP/MSRCR
+install_latest_release_wheel Retinex Selur/VapourSynth-Retinex-api4
 
 echo "  📦 Installing vsjetpack from git..."
 "$VS_PY_BIN" -m pip install --disable-pip-version-check -q \
