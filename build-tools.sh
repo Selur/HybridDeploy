@@ -3,8 +3,23 @@ set -e
 
 MAKEFLAGS="-j4"
 # Same FFmpeg master commit as Hybrid's Windows ffmpeg.exe; FFMPEG_VERSION is the string `ffmpeg -version` reports.
-FFMPEG_COMMIT="49a3b1f259e1c34033bf6cca4091a4cb07ebf90d"
-FFMPEG_VERSION="N-128728-g49a3b1f259"
+FFMPEG_COMMIT="e31778ac9ca14d76061f2bc23517a3e0824094e3"
+FFMPEG_VERSION="N-129943-ge31778ac9c"
+# Same commits as Hybrid's Windows tools (media-autobuild_suite checkouts of 2026-12-12)
+KVAZAAR_COMMIT="96aa3ed05a9a86b422d307b8618c91d12919bc73"
+LAME_VERSION="4.1"
+FAAC_COMMIT="be562fc3f6ef2629fc616febf519cc2cac60dead"
+SOX_NG_COMMIT="ccbf57241aa4589069181394310c6c398acfcab1"
+OPUS_COMMIT="8d6e81ca73c0d9258400e13ba508a34f65f6fba6"
+LIBOPUSENC_COMMIT="3c65f440baff6220872ec11b0cbde37ef7a48f78"
+OPUSFILE_COMMIT="6dfd29e7adb87f2e193575fc3fa88cbf1a0b27df"
+OPUSTOOLS_COMMIT="41105874ca3003e179404d2d81b6b30cc0cf5242"
+GPAC_COMMIT="2d668837716c57d4c0ad8f1dfb0d4e3b25b59b38"
+LIBVPX_COMMIT="8f42ead30962c6ecb5bedc4a5ab6ed6cf054441b"
+AOM_COMMIT="41abf48792038b73247d2534afb10d1f72d31132"
+VVENC_COMMIT="02244dad67260010348e59a34a68e82dbdeeeb2e"
+X265_COMMIT="8a37c0476b0399002f45c371bfafaea1c3176838"
+SVTAV1_COMMIT="d07407de74d52dead41e6c9c1b9d76ac007fdd57"
 # libvmaf for aomenc --tune=vmaf (static, model vmaf_v0.6.1.json goes next to the program)
 VMAF_VERSION="v3.0.0"
 
@@ -16,6 +31,13 @@ clone_ffmpeg () {
   git -C "$1" fetch -q --depth 1 https://github.com/FFmpeg/FFmpeg "$FFMPEG_COMMIT"
   git -C "$1" checkout -q FETCH_HEAD
   echo "$FFMPEG_VERSION" > "$1/FF_VERSION"
+}
+
+# Shallow clone of commit $3 of repository $1 into $2
+clone_commit () {
+  git init -q "$2"
+  git -C "$2" fetch -q --depth 1 "$1" "$3"
+  git -C "$2" checkout -q FETCH_HEAD
 }
 
 build_nasm () {
@@ -442,9 +464,10 @@ then
   rm -rf build
   git clone https://github.com/ultravideo/kvazaar build
   cd build
-  git checkout $(git tag --list | sort -V | grep -v rc | tail -1)
+  git checkout "$KVAZAAR_COMMIT"
   ./autogen.sh
-  CFLAGS="-DKVZ_BIT_DEPTH=10" ./configure --disable-shared
+  # default bit depths 8, 10 and 12 in one binary
+  ./configure --disable-shared
   make $MAKEFLAGS
   strip src/kvazaar
   cp -f src/kvazaar "$base_dir"
@@ -460,17 +483,7 @@ then
   rm -rf build
   mkdir build
   cd build
-  # Fix version extraction to use a working approach
-  ver=$(wget -q -O- 'https://sourceforge.net/p/lame/svn/HEAD/tree/tags' | \
-    grep RELEASE_ | \
-    sed -n 's,.*RELEASE__$[0-9_][^<]*$<.*,\1,p' | \
-    tr '_' '.' | \
-    sort -V | \
-    tail -1)
-  # If version extraction fails, use a fallback
-  if [ -z "$ver" ]; then
-    ver="3.100"
-  fi
+  ver="$LAME_VERSION"
   echo "Using Lame version: $ver"
   wget https://sourceforge.net/projects/lame/files/lame/$ver/lame-${ver}.tar.gz
   tar xf lame-${ver}.tar.gz
@@ -490,7 +503,7 @@ then
   cd "$base_dir"
   rm -rf build
   # faac 3 lives in FreewareAdvancedAudio/faac (knik0/faac is deprecated) and is untagged master, like the Windows build; meson only
-  git clone --depth 1 https://github.com/FreewareAdvancedAudio/faac build
+  clone_commit https://github.com/FreewareAdvancedAudio/faac build "$FAAC_COMMIT"
   cd build
   meson setup out --buildtype=release -Ddecoder=false -Dmuxer=false -Dresampler=false -Dfrontend-static=true
   # only the faac target: the always-built frontend tests (test_rf64_input) miss the dependency on the generated git_version.h
@@ -547,7 +560,7 @@ then
   rm -rf build
   git clone https://codeberg.org/sox_ng/sox_ng.git build
   cd build
-  git checkout sox_ng-14.9.0+git20261201  # same tag on Windows, Linux and macOS
+  git checkout "$SOX_NG_COMMIT"  # same commit on Windows, Linux and macOS
   autoreconf -if
   ./configure --disable-shared
   make $MAKEFLAGS
@@ -699,7 +712,7 @@ then
   git clone https://github.com/xiph/opus-tools
 
   cd opus
-  git checkout $(git tag --list | sort -V | tail -1)
+  git checkout "$OPUS_COMMIT"
   ./autogen.sh
   ./configure --prefix="$PWD/.." \
     --disable-shared \
@@ -709,7 +722,7 @@ then
   make install
 
   cd ../libopusenc
-  git checkout $(git tag --list | sort -V | tail -1)
+  git checkout "$LIBOPUSENC_COMMIT"
   ./autogen.sh
   PKG_CONFIG_PATH="$PWD/../lib/pkgconfig" \
   ./configure \
@@ -721,7 +734,7 @@ then
   make install
 
   cd ../opusfile
-  git checkout $(git tag --list | sort -V | tail -1)
+  git checkout "$OPUSFILE_COMMIT"
   ./autogen.sh
   PKG_CONFIG_PATH="$PWD/../lib/pkgconfig" \
   ./configure \
@@ -734,7 +747,8 @@ then
   make install
 
   cd ../opus-tools
-  # master, not the newest tag: v0.2 has no --channels, which Hybrid writes for opusUncoupled (same as HybridMacOSTools)
+  # not the newest tag: v0.2 has no --channels, which Hybrid writes for opusUncoupled (same as HybridMacOSTools)
+  git checkout "$OPUSTOOLS_COMMIT"
   ./autogen.sh
   PKG_CONFIG_PATH="$PWD/../lib/pkgconfig" \
   ./configure \
@@ -769,9 +783,8 @@ then
   echo "building MP4Box,..."
   cd "$base_dir"
   rm -rf build
-  git clone --depth 1 https://github.com/gpac/gpac build
+  clone_commit https://github.com/gpac/gpac build "$GPAC_COMMIT"
   cd build
-  #git checkout $(git tag --list | sort -V | tail -1)
   ./configure --static-bin \
     --disable-alsa \
     --disable-jack \
@@ -818,7 +831,7 @@ then
   echo "building VPXEnc,..."
   cd "$base_dir"
   rm -rf build
-  git clone --depth 1 https://chromium.googlesource.com/webm/libvpx build
+  clone_commit https://chromium.googlesource.com/webm/libvpx build "$LIBVPX_COMMIT"
   cd build
   ./configure \
     --disable-docs \
@@ -896,7 +909,7 @@ then
   echo "building aomenc,..."
   cd "$base_dir"
   rm -rf build
-  git clone --depth 1 https://aomedia.googlesource.com/aom build
+  clone_commit https://aomedia.googlesource.com/aom build "$AOM_COMMIT"
   # webmenc.cc gives every snprintf() the whole buffer size, _FORTIFY_SOURCE aborts WebM output; drop once fixed (aomedia.issues.chromium.org/issues/575506670, docs 32, 1)
   sed -i 's/snprintf(cur, total_size, /snprintf(cur, total_size - static_cast<size_t>(cur - result), /' build/common/webmenc.cc
   # --tune=vmaf: static libvmaf; Hybrid passes the model next to the program (--vmaf-model-path)
@@ -928,7 +941,7 @@ then
   cd "$base_dir"
   rm -rf build
   # master, not a release tag: 1.14.0 rejects --refreshtype idr_no_radl (docs 51)
-  git clone --depth 1 https://github.com/fraunhoferhhi/vvenc.git build
+  clone_commit https://github.com/fraunhoferhhi/vvenc.git build "$VVENC_COMMIT"
   cd build
   cmake -S . -B build-vvenc -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=OFF -DVVENC_ENABLE_LINK_TIME_OPT=ON
   cmake --build build-vvenc --target vvencapp -j"$(nproc)"
@@ -969,11 +982,9 @@ then
   echo "building x265,..."
   cd "$base_dir"
   rm -rf x265
-  git clone --depth 1 https://github.com/Multicorewareinc/x265.git x265
-  # Version.cmake reads the last release tag and the distance to it, a depth-1 clone reports "unknown": deepen until a tag is reachable
-  until git -C x265 describe --abbrev=0 --tags >/dev/null 2>&1; do
-    git -C x265 fetch -q --deepen=100
-  done
+  # full clone: Version.cmake reads the last release tag and the distance to it
+  git clone -q https://github.com/Multicorewareinc/x265.git x265
+  git -C x265 checkout -q "$X265_COMMIT"
   x265_cstdint_fix x265
   mv x265 build
 
@@ -1200,7 +1211,7 @@ then
   echo "building SVT-AV1,..."
   cd "$base_dir"
   rm -rf build
-  git clone --depth 1 -b v4.3.0 https://gitlab.com/AOMediaCodec/SVT-AV1.git build
+  clone_commit https://github.com/AOMediaCodec/SVT-AV1 build "$SVTAV1_COMMIT"
   mkdir -p build/build
   cd build/build
   cmake .. -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=OFF
