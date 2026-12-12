@@ -1216,7 +1216,7 @@ fi
 if echo "$args" | grep -q -i -w -E 'all|svtav1hdr'
 then
   echo "building SVT-AV1-HDR,..."
-  SVTAV1HDR_COMMIT=cbc32996aa47b4514c9cd7bc710c6fcbaf6e0b00
+  SVTAV1HDR_COMMIT=22f52ae624fc9e11fbe8f49ef843c288a57c439a
   LIBDOVI_TAG=libdovi-3.4.0
   LIBHDR10PLUS_TAG=libhdr10plus-2.1.5
   cd "$base_dir"
