@@ -100,7 +100,7 @@ echo "-> $OUT_DIR/libtcanny.so"
 build_meson TCannyX \
   https://github.com/AmusementClub/vapoursynth-tcannyx.git \
   libtcannyx.so \
-  "" r1 . libtcannyx.so "-Dvulkan=false -Dcuda=false -Dtests=false -Dvapoursynth_headers=$SDK_DIR/vapoursynth/include"
+  "" r2 . libtcannyx.so "-Dvulkan=false -Dcuda=false -Dtests=false -Dvapoursynth_headers=$SDK_DIR/vapoursynth/include"
 
 # --- Step 3a: plugins without a wheel, filters that had no Linux build before (docs 32, 6) ----------------
 # FrFun7, DeJitter (vcm), ReduceFlicker and DeblockPP7 come as API 4 wheels from deploy-tools.sh, so no API 3 plugin is built here any more.
