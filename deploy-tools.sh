@@ -102,8 +102,8 @@ VS_VERSION="82"
 echo "vapoursynth==$VS_VERSION" > "$DEPLOY_DIR/vs-constraints.txt"
 export PIP_CONSTRAINT="$DEPLOY_DIR/vs-constraints.txt"
 
-# open-svpflow (Interframe/SVP and the SVP methods, docs 47) comes from pip, 0.1.4 (manylinux_2_34) is bit-identical to
-# nightly-20261121-badc0dec6a13; the plugins land in site-packages/vapoursynth/plugins/open-svpflow/ (Autoload finds them).
+# open-svpflow (Interframe/SVP and the SVP methods, docs 47) comes from pip, 0.1.6 (manylinux_2_34) is bit-identical to
+# nightly-20261216-badc0de43f58; the plugins land in site-packages/vapoursynth/plugins/open-svpflow/ (Autoload finds them).
 # dedot pinned to 4.0 (8-16 bit); 3.0 only takes 8 bit (docs 32, 1).
 # mvutensilsvk (tools mv "mvgpu", Vulkan GPU frames) needs VapourSynth R82 (docs 80).
 # Packages confirmed to have a working manylinux wheel (docs 32, 1); dghdrtosdr excluded, win_amd64-only, see docs 32, 1.
@@ -128,7 +128,7 @@ vapoursynth-bifrost vapoursynth-vszip==24.0.0 vapoursynth-vszipcu
 vapoursynth-vszipcl vapoursynth-zit vapoursynth-znedi3
 vapoursynth-zsmooth vapoursynth-oxidctf vapoursynth-composite
 vapoursynth-interlace vs-placebo==2.0.5 vsnoise vsavd vapoursynth-atools
-open-svpflow==0.1.4
+open-svpflow==0.1.6
 "
 echo "  📦 Installing pip wheelhouse..."
 for pkg in $VS_PIP_PACKAGES; do
