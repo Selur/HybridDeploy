@@ -40,6 +40,12 @@ clone_commit () {
   git -C "$2" checkout -q FETCH_HEAD
 }
 
+# Full clone of repository $1 into $2 at commit $3, so 'git describe' finds the release tag
+clone_commit_full () {
+  git clone -q "$1" "$2"
+  git -C "$2" checkout -q "$3"
+}
+
 build_nasm () {
   # The system nasm (Ubuntu 26.04: 3.01) is new enough; 2.14.02 no longer compiles with GCC 15 (C23: "#typedef", bool).
   if command -v nasm >/dev/null; then
@@ -783,7 +789,7 @@ then
   echo "building MP4Box,..."
   cd "$base_dir"
   rm -rf build
-  clone_commit https://github.com/gpac/gpac build "$GPAC_COMMIT"
+  clone_commit_full https://github.com/gpac/gpac build "$GPAC_COMMIT"
   cd build
   ./configure --static-bin \
     --disable-alsa \
