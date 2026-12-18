@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Builds the VapourSynth plugins with no pip wheel, for the Linux AppImage bundle (Hybrid/docs/32-linux-appimage-vapoursynth.md).
 # Usage: ./build-vapoursynth-plugins.sh [output-dir]  ->  <output-dir>/*.so
+# BUILD_RIFE=1 also builds librife.so for the general add-on (off by default, not part of the AppImage)
 
 set -euo pipefail
 
@@ -316,21 +317,25 @@ echo "-> $OUT_DIR/libvs_placebo.so (+ vs_placebo.libs/$VSP_LIBPLACEBO)"
 
 # --- Step 5: RIFE (meson, ncnn+glslang as cmake subprojects) ---------------
 
-echo "=== Building RIFE (meson + ncnn subproject) ==="
-RIFE_SRC="$WORK_DIR/rife"
-git clone --depth 1 --recurse-submodules \
-  https://github.com/styler00dollar/VapourSynth-RIFE-ncnn-Vulkan.git "$RIFE_SRC"
-(
-  cd "$RIFE_SRC"
-  meson setup build
-  ninja -C build -j"$JOBS"
-)
-# not in the AppImage: librife.so is the input of the general add-on's archive rife_<version>_linux.7z (Hybrid docs 95,
-# build_general_addon.py --linux-src); the 24.04 build serves both AppImages, the models are a shared archive
-rm -rf "$OUT_DIR/general-addon/RIFE"
-mkdir -p "$OUT_DIR/general-addon/RIFE"
-cp "$RIFE_SRC/build/librife.so" "$OUT_DIR/general-addon/RIFE/"
-echo "-> $OUT_DIR/general-addon/RIFE/librife.so (add-on input, not deployed)"
+if [ "${BUILD_RIFE:-0}" = "1" ]; then
+  echo "=== Building RIFE (meson + ncnn subproject) ==="
+  RIFE_SRC="$WORK_DIR/rife"
+  git clone --depth 1 --recurse-submodules \
+    https://github.com/styler00dollar/VapourSynth-RIFE-ncnn-Vulkan.git "$RIFE_SRC"
+  (
+    cd "$RIFE_SRC"
+    meson setup build
+    ninja -C build -j"$JOBS"
+  )
+  # not in the AppImage: librife.so is the input of the general add-on's archive rife_<version>_linux.7z (Hybrid docs 95,
+  # build_general_addon.py --linux-src); the 24.04 build serves both AppImages, the models are a shared archive
+  rm -rf "$OUT_DIR/general-addon/RIFE"
+  mkdir -p "$OUT_DIR/general-addon/RIFE"
+  cp "$RIFE_SRC/build/librife.so" "$OUT_DIR/general-addon/RIFE/"
+  echo "-> $OUT_DIR/general-addon/RIFE/librife.so (add-on input, not deployed)"
+else
+  echo "=== Skipping RIFE (add-on input only, set BUILD_RIFE=1 to build it) ==="
+fi
 
 # --- Done --------------------------------------------------------------------
 
