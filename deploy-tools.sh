@@ -228,6 +228,8 @@ install_latest_release_wheel ExBlend Selur/ExBlend
 install_latest_release_wheel DeSpot Selur/despot
 # AutoLevels (Selur/AutoLevels, port of AutoLevels 0.12 Beta 3, namespace autolevels, libAutoLevels.so): VsAutoLevels (Hybrid docs 88)
 install_latest_release_wheel AutoLevels Selur/AutoLevels
+# ColorBalance (iAvoe/ColorBalance_VS_AVS_Plus, GIMP style color balance, namespace colorbalance, libColorBalance.so): VsColorBalance (Hybrid docs 132)
+install_latest_release_wheel ColorBalance iAvoe/ColorBalance_VS_AVS_Plus
 # Deflicker (Selur/Deflicker, port of Deflicker 0.6, namespace deflicker, libDeflicker.so): mean luma stabilizer
 install_latest_release_wheel Deflicker Selur/Deflicker
 # DeFreq (Selur/DeFreqPlus, port of DeFreq 0.7, namespace defreq, libDeFreq.so, FFTW built in): VsDeFreq (Hybrid docs 108)
