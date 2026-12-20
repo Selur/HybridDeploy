@@ -131,11 +131,17 @@ vapoursynth-interlace vs-placebo==2.0.5 vsnoise vsavd vapoursynth-atools
 open-svpflow==0.1.6
 "
 echo "  📦 Installing pip wheelhouse..."
-for pkg in $VS_PIP_PACKAGES; do
-  "$VS_PY_BIN" -m pip install "$pkg" \
+# pip's etag cache makes it send If-None-Match to GitHub's signed release-asset URL; the 304 that comes back has no body
+# and no cache entry behind it, so pip stores an empty wheel and fails the hash check. A second try without cache works.
+pip_wheelhouse_install() {
+  "$VS_PY_BIN" -m pip install "$1" \
     --extra-index-url https://jaded-encoding-thaumaturgy.github.io/vs-wheels/simple/ \
-    --disable-pip-version-check -q \
-    || echo "  ⚠️ $pkg failed to install (see docs 32, 1 for known exceptions)"
+    --disable-pip-version-check -q "${@:2}"
+}
+for pkg in $VS_PIP_PACKAGES; do
+  pip_wheelhouse_install "$pkg" && continue
+  echo "  ⚠️ $pkg failed to install, retrying without pip's cache"
+  pip_wheelhouse_install "$pkg" --no-cache-dir || { echo "  ❌ $pkg failed to install"; exit 1; }
 done
 # Local wheels in tools/wheels/ replace the pip versions (--no-deps), e.g. a CI build that is not on PyPI yet
 for whl in "$TOOLS_DIR"/wheels/*.whl; do
