@@ -232,6 +232,8 @@ install_latest_release_wheel AutoLevels Selur/AutoLevels
 install_latest_release_wheel ColorBalance iAvoe/ColorBalance_VS_AVS_Plus
 # Deflicker (Selur/Deflicker, port of Deflicker 0.6, namespace deflicker, libDeflicker.so): mean luma stabilizer
 install_latest_release_wheel Deflicker Selur/Deflicker
+# FlowDeflicker (Selur/FlowDeflicker, port of fabiocolor-deflicker, namespace flowdeflicker, libFlowDeflicker.so): VsFlowDeflicker (Hybrid docs 134)
+install_latest_release_wheel FlowDeflicker Selur/FlowDeflicker
 # DeFreq (Selur/DeFreqPlus, port of DeFreq 0.7, namespace defreq, libDeFreq.so, FFTW built in): VsDeFreq (Hybrid docs 108)
 install_latest_release_wheel DeFreq Selur/DeFreqPlus
 # amDCT (Selur/amDCT 2.0, AviSynth+/VapourSynth port of amDCT 1.4.2, namespace amdct, libamDCT.so): VsAmDCT (Hybrid docs 120)
