@@ -124,7 +124,7 @@ vapoursynth-mvtools vapoursynth-nnedi3vk vapoursynth-knlmeansvk vapoursynth-feel
 vapoursynth-nlm-ispc vapoursynth-resize2 vapoursynth-sangnom
 vapoursynth-scenechange vapoursynth-scxvid vapoursynth-sneedif vapoursynth-subtext
 vapoursynth-timecube vapoursynth-vivtc vapoursynth-tivtc
-vapoursynth-bifrost vapoursynth-vszip==24.0.0 vapoursynth-vszipcu
+vapoursynth-bifrost vapoursynth-vszip==25.0.0 vapoursynth-vszipcu
 vapoursynth-vszipcl vapoursynth-zit vapoursynth-znedi3
 vapoursynth-zsmooth vapoursynth-oxidctf vapoursynth-composite
 vapoursynth-interlace vs-placebo==2.0.5 vsnoise vsavd vapoursynth-atools
