@@ -224,6 +224,8 @@ install_latest_release_wheel SRMD Selur/VapourSynth-SRMD-ncnn-Vulkan
 install_latest_release_wheel RealSR Selur/VapourSynth-RealSR-ncnn-Vulkan
 # dpid (Selur/VapourSynth-dpid, API 4 port, namespace dpid, libdpid.so): resizer DPID and the downscale before resizing
 install_latest_release_wheel dpid Selur/VapourSynth-dpid
+# MotionMask (Selur/vapoursynth-motionmask-api4, API 4 port with SSE2/AVX2 kernels, namespace motionmask, libmotionmask.so): masked.py, motion masks
+install_latest_release_wheel MotionMask Selur/vapoursynth-motionmask-api4
 # AWarpSharp2 (Selur/vapoursynth-awarpsharp2, API 4 port, namespace warp, libawarpsharp2.so): tools value warp next to awarp
 install_latest_release_wheel AWarpSharp2 Selur/vapoursynth-awarpsharp2
 # aWarpSharpMT (Selur/aWarpSharpMT, namespace awarpsharpmt, libaWarpSharpMT.so): tools value awarpsharpmt (warp default)
