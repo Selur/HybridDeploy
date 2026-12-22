@@ -240,6 +240,8 @@ install_latest_release_wheel ColorBalance iAvoe/ColorBalance_VS_AVS_Plus
 install_latest_release_wheel Deflicker Selur/Deflicker
 # FlowDeflicker (Selur/FlowDeflicker, port of fabiocolor-deflicker, namespace flowdeflicker, libFlowDeflicker.so): VsFlowDeflicker (Hybrid docs 134)
 install_latest_release_wheel FlowDeflicker Selur/FlowDeflicker
+# HDRAGCNext (Selur/HDRAGC-Next, shadow brightening, namespace hlgef, libHDRAGCNext.so): VsHDRAGCNext (Hybrid docs 139)
+install_latest_release_wheel HDRAGCNext Selur/HDRAGC-Next
 # DeFreq (Selur/DeFreqPlus, port of DeFreq 0.7, namespace defreq, libDeFreq.so, FFTW built in): VsDeFreq (Hybrid docs 108)
 install_latest_release_wheel DeFreq Selur/DeFreqPlus
 # amDCT (Selur/amDCT 2.0, AviSynth+/VapourSynth port of amDCT 1.4.2, namespace amdct, libamDCT.so): VsAmDCT (Hybrid docs 120)
