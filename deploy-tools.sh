@@ -261,7 +261,7 @@ install_latest_release_wheel Retinex Selur/VapourSynth-Retinex-api4
 
 echo "  📦 Installing vsjetpack from git..."
 "$VS_PY_BIN" -m pip install --disable-pip-version-check -q \
-  "vsjetpack @ git+https://github.com/Jaded-Encoding-Thaumaturgy/vs-jetpack.git@main"
+  "vsjetpack @ git+https://github.com/Jaded-Encoding-Thaumaturgy/vs-jetpack.git@de0ba4a1ab2c1aa1bdf8024e62d551402e2a2cf6"
 
 # pip's vspipe entry script carries this build machine's interpreter path as shebang and would shadow the real
 # vspipe (site-packages/vapoursynth, next in AppRun's PATH) - it only works where the build tree still exists.
