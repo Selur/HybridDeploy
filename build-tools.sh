@@ -1229,11 +1229,11 @@ then
   rm -rf build
 fi
 
-## SVT-AV1-HDR (juliobbv-p fork of SVT-AV1 4.3.1, installed as SvtAv1EncApp-HDR; Hybrid docs 97)
+## SVT-AV1-HDR (juliobbv-p fork of SVT-AV1, 4.3.2, installed as SvtAv1EncApp-HDR; Hybrid docs 97)
 if echo "$args" | grep -q -i -w -E 'all|svtav1hdr'
 then
   echo "building SVT-AV1-HDR,..."
-  SVTAV1HDR_COMMIT=8aa8109cb9a1cae12772c7ab9ac1333d26be8092
+  SVTAV1HDR_COMMIT=d0b7bb6092628e8c3f2f13cf2abe485ec77c6cb4
   LIBDOVI_TAG=libdovi-3.4.0
   LIBHDR10PLUS_TAG=libhdr10plus-2.1.5
   cd "$base_dir"
