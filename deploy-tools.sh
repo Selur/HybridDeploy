@@ -469,6 +469,11 @@ LDCACHE="$( { /sbin/ldconfig -p || /usr/sbin/ldconfig -p || ldconfig -p; } 2>/de
 if ! grep -q "libwayland-client.so.0 (libc6,x86-64)" <<<"$LDCACHE"; then
   export LD_LIBRARY_PATH="$LD_LIBRARY_PATH:$APP_LIB/wayland-fallback"
 fi
+# libOpenGL.so.0 (libglvnd, needed by the bundled Qt) comes from the host as well, next to the host's libGLdispatch; a fresh Ubuntu
+# desktop has libglvnd0, libglx0 and libegl1 but not libopengl0, and Hybrid would not start. The copy in opengl-fallback serves those.
+if ! grep -q "libOpenGL.so.0 (libc6,x86-64)" <<<"$LDCACHE"; then
+  export LD_LIBRARY_PATH="$LD_LIBRARY_PATH:$APP_LIB/opengl-fallback"
+fi
 
 export QT_PLUGIN_PATH="$HERE/usr/lib/qt6/plugins"
 export QT_QPA_PLATFORM_PLUGIN_PATH="$HERE/usr/lib/qt6/plugins/platforms"
@@ -552,6 +557,11 @@ export LD_LIBRARY_PATH="$APP_LIB:$APP_LIB32:${LD_LIBRARY_PATH:-}"
 LDCACHE="$( { /sbin/ldconfig -p || /usr/sbin/ldconfig -p || ldconfig -p; } 2>/dev/null || true)"
 if ! grep -q "libwayland-client.so.0 (libc6,x86-64)" <<<"$LDCACHE"; then
   export LD_LIBRARY_PATH="$LD_LIBRARY_PATH:$APP_LIB/wayland-fallback"
+fi
+# libOpenGL.so.0 (libglvnd, needed by the bundled Qt) comes from the host as well, next to the host's libGLdispatch; a fresh Ubuntu
+# desktop has libglvnd0, libglx0 and libegl1 but not libopengl0, and Hybrid would not start. The copy in opengl-fallback serves those.
+if ! grep -q "libOpenGL.so.0 (libc6,x86-64)" <<<"$LDCACHE"; then
+  export LD_LIBRARY_PATH="$LD_LIBRARY_PATH:$APP_LIB/opengl-fallback"
 fi
 
 export QT_PLUGIN_PATH="$HERE/usr/lib/qt6/plugins"
@@ -786,6 +796,19 @@ fi
 # dependency of the Qt Wayland plugin, SDL2, GTK and sox; libQt6WaylandClient's RUNPATH would otherwise find it in usr/lib.
 mkdir -p "$APPDIR/usr/lib/wayland-fallback"
 mv -v "$APPDIR"/usr/lib/libwayland-*.so* "$APPDIR/usr/lib/wayland-fallback/" 2>/dev/null || true
+
+# libOpenGL.so.0 for hosts without libopengl0 (the launchers add opengl-fallback only then): linuxdeploy leaves it out (excludelist),
+# so the copy comes from the build host; one that did land in usr/lib moves over, it would hide the host's.
+mkdir -p "$APPDIR/usr/lib/opengl-fallback"
+mv -v "$APPDIR"/usr/lib/libOpenGL.so* "$APPDIR/usr/lib/opengl-fallback/" 2>/dev/null || true
+if [ ! -e "$APPDIR/usr/lib/opengl-fallback/libOpenGL.so.0" ]; then
+  HOST_LIBOPENGL="$( { /sbin/ldconfig -p || ldconfig -p; } 2>/dev/null | sed -n 's|.*libOpenGL\.so\.0 (libc6,x86-64) => ||p' | head -n 1)"
+  if [ -n "$HOST_LIBOPENGL" ] && [ -e "$HOST_LIBOPENGL" ]; then
+    cp -vL "$HOST_LIBOPENGL" "$APPDIR/usr/lib/opengl-fallback/libOpenGL.so.0"
+  else
+    echo "⚠️ libOpenGL.so.0 not found on build host (apt: libopengl0) - the AppImage will not start on hosts without it"
+  fi
+fi
 
 # nvencc links libcuda.so.1: a copy linuxdeploy takes from the build host (under WSL a stub) would hide the driver's library
 rm -fv "$APPDIR"/usr/lib/libcuda.so*
