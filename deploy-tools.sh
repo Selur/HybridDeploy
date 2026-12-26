@@ -128,6 +128,7 @@ vapoursynth-bifrost vapoursynth-vszip==25.0.0 vapoursynth-vszipcu
 vapoursynth-vszipcl vapoursynth-zit vapoursynth-znedi3
 vapoursynth-zsmooth vapoursynth-oxidctf vapoursynth-composite
 vapoursynth-interlace vs-placebo==2.0.5 vsnoise vsavd vapoursynth-atools
+onnx onnxconverter_common
 open-svpflow==0.1.6
 "
 echo "  📦 Installing pip wheelhouse..."

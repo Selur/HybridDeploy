@@ -6,3 +6,6 @@ hybrid/
 *.AppImage
 *.7z
 arnndn-models/
+# vs-mlrt add-on input: downloaded wheels and the built folder (build-mlrt-addon-src.sh)
+mlrt-addon-cache/
+vsplugins-build/
