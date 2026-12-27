@@ -8,6 +8,4 @@ hybrid/
 arnndn-models/
 # vs-mlrt add-on input: downloaded wheels and the built folder (build-mlrt-addon-src.sh)
 mlrt-addon-cache/
-# torch add-on input: downloaded wheels (build-torch-addon-src.sh); the built folder lies in vsplugins-build/
-torch-addon-cache/
 vsplugins-build/

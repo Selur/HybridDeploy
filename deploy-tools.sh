@@ -487,15 +487,6 @@ VS_PYTHON="$HERE/usr/vapoursynth/python"
 if [ -x "$VS_PYTHON/bin/python3" ]; then
   export PYTHONHOME="$VS_PYTHON"
   export PYTHONPATH="$VS_PYTHON/lib/python3.14/site-packages"
-  # torch add-on (docs 144): its packages lie outside the AppImage, behind the bundle's site-packages so that bundled packages win
-  ADDON_SITE="$HOME/.hybrid/addons/python/lib/python3.14/site-packages"
-  if [ -d "$ADDON_SITE" ]; then
-    export PYTHONPATH="$PYTHONPATH:$ADDON_SITE"
-    # cupy derives the CUDA root from the bundle's libnvrtc, whose folder holds no CUDA headers
-    if [ -f "$ADDON_SITE/nvidia/cu13/include/cuda.h" ]; then
-      export CUDA_PATH="$ADDON_SITE/nvidia/cu13"
-    fi
-  fi
   export PATH="$VS_PYTHON/bin:$VS_PYTHON/lib/python3.14/site-packages/vapoursynth:$PATH"
   # A host libvapoursynth.so.4 in LD_LIBRARY_PATH beats the module's RUNPATH; an older one fails vspipe (docs 32, 2.1).
   export LD_LIBRARY_PATH="$VS_PYTHON/lib/python3.14/site-packages/vapoursynth:$LD_LIBRARY_PATH"
@@ -585,15 +576,6 @@ VS_PYTHON="$HERE/usr/vapoursynth/python"
 if [ -x "$VS_PYTHON/bin/python3" ]; then
   export PYTHONHOME="$VS_PYTHON"
   export PYTHONPATH="$VS_PYTHON/lib/python3.14/site-packages"
-  # torch add-on (docs 144): its packages lie outside the AppImage, behind the bundle's site-packages so that bundled packages win
-  ADDON_SITE="$HOME/.hybrid/addons/python/lib/python3.14/site-packages"
-  if [ -d "$ADDON_SITE" ]; then
-    export PYTHONPATH="$PYTHONPATH:$ADDON_SITE"
-    # cupy derives the CUDA root from the bundle's libnvrtc, whose folder holds no CUDA headers
-    if [ -f "$ADDON_SITE/nvidia/cu13/include/cuda.h" ]; then
-      export CUDA_PATH="$ADDON_SITE/nvidia/cu13"
-    fi
-  fi
   export PATH="$VS_PYTHON/bin:$VS_PYTHON/lib/python3.14/site-packages/vapoursynth:$PATH"
   # A host libvapoursynth.so.4 in LD_LIBRARY_PATH beats the module's RUNPATH; an older one fails vspipe (docs 32, 2.1).
   export LD_LIBRARY_PATH="$VS_PYTHON/lib/python3.14/site-packages/vapoursynth:$LD_LIBRARY_PATH"
