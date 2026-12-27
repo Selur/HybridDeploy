@@ -486,7 +486,11 @@ export XDG_DATA_DIRS="$HERE/usr/share:${XDG_DATA_DIRS:-}"
 VS_PYTHON="$HERE/usr/vapoursynth/python"
 if [ -x "$VS_PYTHON/bin/python3" ]; then
   export PYTHONHOME="$VS_PYTHON"
-  export PYTHONPATH="$VS_PYTHON/lib/python3.14/site-packages"
+  # The torch add-on unpacks into ~/.hybrid/addons/python (Hybrid docs 144): behind the bundle in PYTHONPATH, so bundled packages win,
+  # and as user site, where cuda-pathfinder (cupy) looks for the CUDA libraries; the host's ~/.local stays out.
+  VS_OVERLAY="$HOME/.hybrid/addons/python"
+  export PYTHONPATH="$VS_PYTHON/lib/python3.14/site-packages:$VS_OVERLAY/lib/python3.14/site-packages"
+  export PYTHONUSERBASE="$VS_OVERLAY"
   export PATH="$VS_PYTHON/bin:$VS_PYTHON/lib/python3.14/site-packages/vapoursynth:$PATH"
   # A host libvapoursynth.so.4 in LD_LIBRARY_PATH beats the module's RUNPATH; an older one fails vspipe (docs 32, 2.1).
   export LD_LIBRARY_PATH="$VS_PYTHON/lib/python3.14/site-packages/vapoursynth:$LD_LIBRARY_PATH"
@@ -575,7 +579,11 @@ export XDG_DATA_DIRS="$HERE/usr/share:${XDG_DATA_DIRS:-}"
 VS_PYTHON="$HERE/usr/vapoursynth/python"
 if [ -x "$VS_PYTHON/bin/python3" ]; then
   export PYTHONHOME="$VS_PYTHON"
-  export PYTHONPATH="$VS_PYTHON/lib/python3.14/site-packages"
+  # The torch add-on unpacks into ~/.hybrid/addons/python (Hybrid docs 144): behind the bundle in PYTHONPATH, so bundled packages win,
+  # and as user site, where cuda-pathfinder (cupy) looks for the CUDA libraries; the host's ~/.local stays out.
+  VS_OVERLAY="$HOME/.hybrid/addons/python"
+  export PYTHONPATH="$VS_PYTHON/lib/python3.14/site-packages:$VS_OVERLAY/lib/python3.14/site-packages"
+  export PYTHONUSERBASE="$VS_OVERLAY"
   export PATH="$VS_PYTHON/bin:$VS_PYTHON/lib/python3.14/site-packages/vapoursynth:$PATH"
   # A host libvapoursynth.so.4 in LD_LIBRARY_PATH beats the module's RUNPATH; an older one fails vspipe (docs 32, 2.1).
   export LD_LIBRARY_PATH="$VS_PYTHON/lib/python3.14/site-packages/vapoursynth:$LD_LIBRARY_PATH"
