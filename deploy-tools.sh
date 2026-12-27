@@ -98,7 +98,7 @@ VS_PY_BIN="$VS_PYTHON/bin/python3"
 
 # Core pin for every pip call (same as VS_TAG); R80+ loads no API 3 plugins; bestsource 23, Hybrid writes neither hwdevice nor gpu here (docs 32, 7 and 56, 2 D).
 # vs-placebo stays at VSPLACEBO_VERSION of build-vapoursynth-plugins.sh, whose patched build replaces its plugin and libplacebo.
-VS_VERSION="82"
+VS_VERSION="83"
 echo "vapoursynth==$VS_VERSION" > "$DEPLOY_DIR/vs-constraints.txt"
 export PIP_CONSTRAINT="$DEPLOY_DIR/vs-constraints.txt"
 

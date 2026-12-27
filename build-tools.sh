@@ -1055,7 +1055,7 @@ then
   # QApplication, so it runs without a display and without a Qt platform plugin (the Qt5 based dubhater/D2VWitch needed one).
   git clone --depth 1 https://github.com/Selur/D2VWitch
   clone_ffmpeg FFmpeg
-  git clone --depth 1 --branch R82 https://github.com/vapoursynth/vapoursynth
+  git clone --depth 1 --branch R83 https://github.com/vapoursynth/vapoursynth
 
   build_nasm
 

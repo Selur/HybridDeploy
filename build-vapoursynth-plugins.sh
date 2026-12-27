@@ -10,8 +10,8 @@ OUT_DIR="${1:-$SCRIPT_DIR/vsplugins-build}"
 WORK_DIR="$(mktemp -d)"
 JOBS="$(nproc)"
 
-# Keep in step with VS_VERSION in deploy-tools.sh (R82, like the Windows trees; macOS see docs/16-macos-build.md).
-VS_TAG="R82"
+# Keep in step with VS_VERSION in deploy-tools.sh (R83, like the Windows trees; macOS see docs/16-macos-build.md).
+VS_TAG="R83"
 
 trap 'rm -rf "$WORK_DIR"' EXIT
 
@@ -40,7 +40,7 @@ import json, sys
 d = json.load(sys.stdin)
 v = sys.argv[1]
 for u in d["releases"][v]:
-    # R82 ships a cp312-abi3 and a free-threaded cp315t wheel; the SDK comes from the abi3 one
+    # R83 ships a cp312-abi3 and a free-threaded cp315t wheel; the SDK comes from the abi3 one
     if "manylinux" in u["filename"] and "x86_64" in u["filename"] and "aarch64" not in u["filename"] and "abi3" in u["filename"]:
         print(u["url"])
         break
