@@ -482,6 +482,15 @@ export QML2_IMPORT_PATH="$HERE/usr/lib/qt6/qml"
 export GIO_MODULE_DIR="$HERE/usr/lib/gio/modules"
 export XDG_DATA_DIRS="$HERE/usr/share:${XDG_DATA_DIRS:-}"
 
+# Number format "C" for Hybrid and everything it starts (Hybrid sets the same itself, docs 144 section 7.7): Qt switches a process to
+# the system locale, and with a decimal comma (de_DE) torch_tensorrt builds broken TensorRT engines. LC_ALL would override LC_NUMERIC,
+# so its language moves to LANG.
+if [ -n "${LC_ALL:-}" ]; then
+  export LANG="$LC_ALL"
+  unset LC_ALL
+fi
+export LC_NUMERIC=C
+
 # Bundled VapourSynth (docs 32); vsconfig-write.py must rerun every launch, the AppImage mount path changes each time (section 2.1).
 VS_PYTHON="$HERE/usr/vapoursynth/python"
 if [ -x "$VS_PYTHON/bin/python3" ]; then
@@ -574,6 +583,15 @@ export QML2_IMPORT_PATH="$HERE/usr/lib/qt6/qml"
 
 export GIO_MODULE_DIR="$HERE/usr/lib/gio/modules"
 export XDG_DATA_DIRS="$HERE/usr/share:${XDG_DATA_DIRS:-}"
+
+# Number format "C" for Hybrid and everything it starts (Hybrid sets the same itself, docs 144 section 7.7): Qt switches a process to
+# the system locale, and with a decimal comma (de_DE) torch_tensorrt builds broken TensorRT engines. LC_ALL would override LC_NUMERIC,
+# so its language moves to LANG.
+if [ -n "${LC_ALL:-}" ]; then
+  export LANG="$LC_ALL"
+  unset LC_ALL
+fi
+export LC_NUMERIC=C
 
 # Bundled VapourSynth (docs 32); vsconfig-write.py must rerun every launch, the AppImage mount path changes each time (section 2.1).
 VS_PYTHON="$HERE/usr/vapoursynth/python"
