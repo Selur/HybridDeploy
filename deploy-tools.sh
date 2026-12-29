@@ -241,6 +241,8 @@ install_latest_release_wheel DeSpot Selur/despot
 install_latest_release_wheel AutoLevels Selur/AutoLevels
 # ColorBalance (iAvoe/ColorBalance_VS_AVS_Plus, GIMP style color balance, namespace colorbalance, libColorBalance.so): VsColorBalance (Hybrid docs 132)
 install_latest_release_wheel ColorBalance iAvoe/ColorBalance_VS_AVS_Plus
+# MMPX (iAvoe/MMPX_VS_AVS_Plus, 2x pixel art upscaling, namespace mmpx, libMMPX.so): VsMMPX
+install_latest_release_wheel MMPX iAvoe/MMPX_VS_AVS_Plus
 # Deflicker (Selur/Deflicker, port of Deflicker 0.6, namespace deflicker, libDeflicker.so): mean luma stabilizer
 install_latest_release_wheel Deflicker Selur/Deflicker
 # FlowDeflicker (Selur/FlowDeflicker, port of fabiocolor-deflicker, namespace flowdeflicker, libFlowDeflicker.so): VsFlowDeflicker (Hybrid docs 134)
