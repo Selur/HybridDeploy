@@ -484,7 +484,8 @@ export QT_QPA_PLATFORM_PLUGIN_PATH="$HERE/usr/lib/qt6/plugins/platforms"
 export QML2_IMPORT_PATH="$HERE/usr/lib/qt6/qml"
 
 export GIO_MODULE_DIR="$HERE/usr/lib/gio/modules"
-export XDG_DATA_DIRS="$HERE/usr/share:${XDG_DATA_DIRS:-}"
+# unset or empty means these two; without them the Vulkan loader misses the drivers in /usr/share/vulkan
+export XDG_DATA_DIRS="$HERE/usr/share:${XDG_DATA_DIRS:-/usr/local/share:/usr/share}"
 
 # Number format "C" for Hybrid and everything it starts (Hybrid sets the same itself, docs 144 section 7.7): Qt switches a process to
 # the system locale, and with a decimal comma (de_DE) torch_tensorrt builds broken TensorRT engines. LC_ALL would override LC_NUMERIC,
@@ -586,7 +587,8 @@ export QT_QPA_PLATFORM_PLUGIN_PATH="$HERE/usr/lib/qt6/plugins/platforms"
 export QML2_IMPORT_PATH="$HERE/usr/lib/qt6/qml"
 
 export GIO_MODULE_DIR="$HERE/usr/lib/gio/modules"
-export XDG_DATA_DIRS="$HERE/usr/share:${XDG_DATA_DIRS:-}"
+# unset or empty means these two; without them the Vulkan loader misses the drivers in /usr/share/vulkan
+export XDG_DATA_DIRS="$HERE/usr/share:${XDG_DATA_DIRS:-/usr/local/share:/usr/share}"
 
 # Number format "C" for Hybrid and everything it starts (Hybrid sets the same itself, docs 144 section 7.7): Qt switches a process to
 # the system locale, and with a decimal comma (de_DE) torch_tensorrt builds broken TensorRT engines. LC_ALL would override LC_NUMERIC,
