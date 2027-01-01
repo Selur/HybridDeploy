@@ -235,6 +235,9 @@ install_latest_release_wheel aWarpSharpMT Selur/aWarpSharpMT
 install_latest_release_wheel ExBlend Selur/ExBlend
 # DeblendS (Selur/DeblendS, deblending with cadence detection, namespace deblends, libDeblendS.so): VsDeblendS (Hybrid docs 147)
 install_latest_release_wheel DeblendS Selur/DeblendS
+# AutoChromaFix (Selur/AutoChromaFix, finds and corrects the shift of chroma against luma, namespace autochromafix,
+# libAutoChromaFix.so): VsAutoChromaFix (Hybrid docs 153)
+install_latest_release_wheel AutoChromaFix Selur/AutoChromaFix
 # DeSpot (Selur/despot, port of DeSpot 3.6.3, namespace despot, libDeSpot.so): VsDespot
 install_latest_release_wheel DeSpot Selur/despot
 # AutoLevels (Selur/AutoLevels, port of AutoLevels 0.12 Beta 3, namespace autolevels, libAutoLevels.so): VsAutoLevels (Hybrid docs 88)
