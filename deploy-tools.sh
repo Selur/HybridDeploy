@@ -126,7 +126,7 @@ vapoursynth-scenechange vapoursynth-scxvid vapoursynth-sneedif vapoursynth-subte
 vapoursynth-timecube vapoursynth-vivtc vapoursynth-tivtc
 vapoursynth-bifrost vapoursynth-vszip==25.0.0 vapoursynth-vszipcu
 vapoursynth-vszipcl vapoursynth-zit vapoursynth-znedi3
-vapoursynth-zsmooth vapoursynth-oxidctf vapoursynth-composite
+vapoursynth-zsmooth>=0.20.2 vapoursynth-oxidctf vapoursynth-composite
 vapoursynth-interlace vs-placebo==2.0.5 vsnoise vsavd vapoursynth-atools
 onnx onnxconverter_common
 open-svpflow==0.1.6
