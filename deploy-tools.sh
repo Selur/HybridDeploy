@@ -241,6 +241,9 @@ install_latest_release_wheel AutoChromaFix Selur/AutoChromaFix
 # SpotLess (Selur/SpotLess, sharpening and restoring of SpotDelta, namespace spotless, libSpotLess.so): SpotLess.py uses it when
 # it is loaded, VsSpotLess loads it for DeltaRestore (Hybrid docs 154)
 install_latest_release_wheel SpotLess Selur/SpotLess
+# ProToon (Selur/ProToon, darkens and sharpens the lines of cartoons, namespace protoon, libProToon.so): VsProToon
+# (Hybrid docs 155)
+install_latest_release_wheel ProToon Selur/ProToon
 # FrameRateConverter (Selur/FrameRateConverter, blending, stripe and continuous masks, namespace frc, libframerateconverter.so):
 # FrameRateConverter.py, VsFramerateConverter (Hybrid docs 56)
 install_latest_release_wheel FrameRateConverter Selur/FrameRateConverter
